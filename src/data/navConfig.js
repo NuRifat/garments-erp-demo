@@ -3,6 +3,7 @@ import {
   Users,
   ShieldCheck,
   Scissors,
+  Factory,
   ShoppingCart,
   Ship,
   Boxes,
@@ -49,6 +50,18 @@ export const NAV_ITEMS = [
       { id: 'samples', label: 'Sample Tracking' },
       { id: 'tna', label: 'TNA Calendar' },
       { id: 'booking', label: 'Fabric & Trim Booking' },
+    ],
+  },
+  {
+    id: 'production',
+    label: 'Production',
+    icon: Factory,
+    children: [
+      { id: 'overview', label: 'Production Floor' },
+      { id: 'cutting', label: 'Cutting' },
+      { id: 'sewing', label: 'Sewing Lines' },
+      { id: 'qc', label: 'Quality Control (QC)' },
+      { id: 'finishing', label: 'Finishing & Packing' },
     ],
   },
   {
@@ -150,6 +163,7 @@ export const NAV_ITEMS = [
 export const DEFAULT_SUB = {
   hr: 'employees',
   merchandise: 'styles',
+  production: 'overview',
   purchases: 'orders',
   lc: 'import-lcs',
   inventory: 'stock',

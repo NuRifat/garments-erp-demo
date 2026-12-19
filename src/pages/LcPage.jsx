@@ -297,18 +297,13 @@ export default function LcPage({ activeSub = 'import-lcs' }) {
               </Button>
             )}
             {(activeSub === 'report' || activeSub === 'final-account') && (
-              <>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => notify('LC statement exported (demo CSV)', 'info')}
-                >
-                  <Download size={15} /> Export Excel
-                </Button>
-                <Button size="sm" variant="secondary" onClick={() => window.print()}>
-                  <Printer size={15} /> Print
-                </Button>
-              </>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => notify('LC statement exported (demo CSV)', 'info')}
+              >
+                <Download size={15} /> Export Excel
+              </Button>
             )}
             <Button size="sm" onClick={() => setModalOpen('lc')}>
               <Plus size={15} /> Open LC

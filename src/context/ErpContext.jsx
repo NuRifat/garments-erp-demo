@@ -21,6 +21,11 @@ import {
   INITIAL_SAMPLES,
   INITIAL_TNA,
   INITIAL_BOOKINGS,
+  INITIAL_PRODUCTION_BATCHES,
+  INITIAL_CUTTING_LOGS,
+  INITIAL_SEWING_LINES,
+  INITIAL_QC_LOGS,
+  INITIAL_FINISHING_LOGS,
   INITIAL_CATEGORIES,
   INITIAL_WAREHOUSES,
   INITIAL_PRODUCTS,
@@ -58,6 +63,12 @@ export function ErpProvider({ children }) {
   const [samples, setSamples] = useState(INITIAL_SAMPLES);
   const [tnaItems, setTnaItems] = useState(INITIAL_TNA);
   const [bookings, setBookings] = useState(INITIAL_BOOKINGS);
+
+  const [productionBatches, setProductionBatches] = useState(INITIAL_PRODUCTION_BATCHES);
+  const [cuttingLogs, setCuttingLogs] = useState(INITIAL_CUTTING_LOGS);
+  const [sewingLines, setSewingLines] = useState(INITIAL_SEWING_LINES);
+  const [qcLogs, setQcLogs] = useState(INITIAL_QC_LOGS);
+  const [finishingLogs, setFinishingLogs] = useState(INITIAL_FINISHING_LOGS);
 
   const [suppliers, setSuppliers] = useState(INITIAL_SUPPLIERS);
   const [purchaseReqs, setPurchaseReqs] = useState(INITIAL_PURCHASE_REQS);
@@ -138,6 +149,16 @@ export function ErpProvider({ children }) {
     setTnaItems,
     bookings,
     setBookings,
+    productionBatches,
+    setProductionBatches,
+    cuttingLogs,
+    setCuttingLogs,
+    sewingLines,
+    setSewingLines,
+    qcLogs,
+    setQcLogs,
+    finishingLogs,
+    setFinishingLogs,
     suppliers,
     setSuppliers,
     purchaseReqs,

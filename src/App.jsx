@@ -6,6 +6,7 @@ import DashboardPage from './pages/DashboardPage';
 import HrModule from './pages/hr/HrModule';
 import RolesPage from './pages/RolesPage';
 import MerchandiseModule from './pages/merchandise/MerchandiseModule';
+import ProductionModule from './pages/production/ProductionModule';
 import PurchasesModule from './pages/purchases/PurchasesModule';
 import LcPage from './pages/LcPage';
 import InventoryModule from './pages/inventory/InventoryModule';
@@ -40,6 +41,8 @@ function ErpRouter() {
         return <RolesPage />;
       case 'merchandise':
         return <MerchandiseModule activeSub={route.sub || 'styles'} />;
+      case 'production':
+        return <ProductionModule activeSub={route.sub || 'overview'} />;
       case 'purchases':
         return <PurchasesModule activeSub={route.sub || 'orders'} />;
       case 'lc':

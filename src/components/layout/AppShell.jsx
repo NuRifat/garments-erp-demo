@@ -67,8 +67,8 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
             }}
             className="flex items-center gap-2.5 text-left cursor-pointer min-w-0"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm shrink-0">
-              LC
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center font-bold text-[10px] tracking-tight shadow-sm shrink-0">
+              MRM
             </div>
             {!isCollapsed && (
               <div className="min-w-0">

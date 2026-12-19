@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { X, Search } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Search, Printer } from 'lucide-react';
 
 export const fmtBDT = (val, decimals = 0) => {
   const n = Number(val || 0);
@@ -24,6 +24,50 @@ export const fmtNum = (val) => {
   if (Number.isNaN(n)) return '0';
   return n.toLocaleString('en-IN');
 };
+
+const humanizeKey = (key = '') =>
+  String(key)
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+const formatDetailVal = (key, val) => {
+  if (val === null || val === undefined || val === '') return '—';
+  if (typeof val === 'boolean') return val ? 'Yes' : 'No';
+  if (typeof val === 'object') return JSON.stringify(val);
+  const k = key.toLowerCase();
+  if (typeof val === 'number') {
+    if (k.includes('usd') || k.includes('fob') || (k.includes('cost') && val < 20)) return fmtUSD(val);
+    if (
+      k.includes('salary') ||
+      k.includes('amount') ||
+      k.includes('total') ||
+      k.includes('balance') ||
+      k.includes('paid') ||
+      k.includes('receivable') ||
+      k.includes('credit') ||
+      k.includes('price') ||
+      k.includes('bdt') ||
+      k.includes('cost') ||
+      k.includes('emi') ||
+      k.includes('vat') ||
+      k.includes('value')
+    ) {
+      return fmtBDT(val);
+    }
+    if (k.includes('pct') || k.includes('rate') || k.includes('eff')) return `${val}%`;
+    return fmtNum(val);
+  }
+  return String(val);
+};
+
+const initialsOf = (name = '') =>
+  String(name)
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join('') || 'MR';
 
 export function Card({ children, className = '', padding = 'p-5' }) {
   return (
@@ -130,6 +174,9 @@ export function statusTone(status = '') {
       'ON TRACK',
       'CLOSED',
       'PROFIT',
+      'PASSED',
+      'READY',
+      'PACKED',
     ].some((k) => s.includes(k))
   )
     return 'success';
@@ -156,6 +203,10 @@ export function statusTone(status = '') {
       'FIT SAMPLE',
       'PROTO',
       'AT RISK',
+      'WASHING',
+      'FINISHING',
+      'REWORK',
+      'CUTTING',
     ].some((k) => s.includes(k))
   )
     return 'warning';
@@ -173,10 +224,28 @@ export function statusTone(status = '') {
       'RETIRED',
       'DELAYED',
       'LOSS',
+      'FAILED',
+      'HOLD',
     ].some((k) => s.includes(k))
   )
     return 'danger';
-  if (['ON TRIP', 'ON LEAVE', 'SHIPPED', 'CONVERTED', 'RECONCILED', 'RUNNING', 'PP SAMPLE', 'SIZE SET', 'BOOKED', 'INQUIRY'].some((k) => s.includes(k)))
+  if (
+    [
+      'ON TRIP',
+      'ON LEAVE',
+      'SHIPPED',
+      'CONVERTED',
+      'RECONCILED',
+      'RUNNING',
+      'PP SAMPLE',
+      'SIZE SET',
+      'BOOKED',
+      'INQUIRY',
+      'SEWING',
+      'QC',
+      'PACKING',
+    ].some((k) => s.includes(k))
+  )
     return 'info';
   return 'neutral';
 }
@@ -299,7 +368,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search...', classN
   );
 }
 
-export function SectionHeader({ title, subtitle, actions }) {
+export function SectionHeader({ title, subtitle, actions, showPrint = true }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -310,9 +379,14 @@ export function SectionHeader({ title, subtitle, actions }) {
           <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>
         )}
       </div>
-      {actions && (
-        <div className="flex items-center gap-2 flex-wrap">{actions}</div>
-      )}
+      <div className="flex items-center gap-2 flex-wrap no-print">
+        {showPrint && (
+          <Button size="sm" variant="secondary" onClick={() => window.print()} title="Print this view">
+            <Printer size={14} /> Print
+          </Button>
+        )}
+        {actions}
+      </div>
     </div>
   );
 }
@@ -372,14 +446,14 @@ export function Modal({ open, onClose, title, subtitle, children, footer, maxWid
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-sky-700 hover:bg-white cursor-pointer"
+            className="p-1 rounded-lg text-slate-400 hover:text-sky-700 hover:bg-white cursor-pointer no-print"
           >
             <X size={18} />
           </button>
         </div>
         <div className="px-5 py-4 overflow-y-auto flex-1">{children}</div>
         {footer && (
-          <div className="px-5 py-3.5 border-t border-sky-100/80 bg-sky-50/40 rounded-b-2xl flex items-center justify-end gap-2">
+          <div className="px-5 py-3.5 border-t border-sky-100/80 bg-sky-50/40 rounded-b-2xl flex items-center justify-end gap-2 no-print">
             {footer}
           </div>
         )}
@@ -388,58 +462,159 @@ export function Modal({ open, onClose, title, subtitle, children, footer, maxWid
   );
 }
 
-export function DataTable({ columns, rows, emptyText = 'No records found.', onRowClick, keyField = 'id' }) {
+export function RecordDetailModal({ record, onClose, title }) {
+  if (!record) return null;
+  const heading =
+    title ||
+    record.name ||
+    record.styleName ||
+    record.item ||
+    record.regNo ||
+    record.supplier ||
+    record.customer ||
+    record.title ||
+    record.id ||
+    'Record Details';
+  const sub = record.role || record.department || record.category || record.type || record.buyer || record.route || record.id || '';
+  const entries = Object.entries(record).filter(([k]) => k !== 'permissions');
+
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm text-left border-collapse">
-        <thead>
-          <tr className="border-b border-sky-100 bg-sky-50/60">
-            {columns.map((col) => (
-              <th
-                key={col.key}
-                className={`px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-sky-900/70 whitespace-nowrap ${
-                  col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
-                }`}
-              >
-                {col.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {rows.length === 0 ? (
-            <tr>
-              <td
-                colSpan={columns.length}
-                className="px-4 py-10 text-center text-sm text-slate-400"
-              >
-                {emptyText}
-              </td>
+    <Modal
+      open={Boolean(record)}
+      onClose={onClose}
+      title={heading}
+      subtitle={sub ? `MRM Fashion Wear · ${sub}` : 'MRM Fashion Wear · Detail Card'}
+      maxWidth="max-w-xl"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose}>
+            Close
+          </Button>
+          <Button onClick={() => window.print()}>
+            <Printer size={14} /> Print Card
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        {/* Card header */}
+        <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-100">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 text-white font-bold text-sm flex items-center justify-center shadow-sm shrink-0">
+            {initialsOf(heading)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold text-slate-900 truncate">{heading}</div>
+            <div className="text-xs text-slate-500 truncate mt-0.5">
+              {record.id ? `${record.id} · ` : ''}
+              {sub}
+            </div>
+          </div>
+          {record.status && <Badge>{record.status}</Badge>}
+        </div>
+
+        {/* Fields grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {entries.map(([key, val]) => (
+            <div
+              key={key}
+              className="px-3 py-2.5 rounded-lg bg-slate-50/80 border border-sky-100/70"
+            >
+              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-sky-900/60">
+                {humanizeKey(key)}
+              </div>
+              <div className="text-sm font-medium text-slate-900 mt-0.5 break-words tabular-nums">
+                {key === 'status' ? <Badge>{String(val)}</Badge> : formatDetailVal(key, val)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+export function DataTable({
+  columns,
+  rows,
+  emptyText = 'No records found.',
+  onRowClick,
+  keyField = 'id',
+  autoDetail = true,
+}) {
+  const [detailRecord, setDetailRecord] = useState(null);
+
+  const handleRowClick = (e, row) => {
+    if (e.target.closest('button, a, input, select, textarea')) return;
+    if (onRowClick) {
+      onRowClick(row);
+    } else if (autoDetail) {
+      setDetailRecord(row);
+    }
+  };
+
+  const clickable = Boolean(onRowClick || autoDetail);
+
+  return (
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm text-left border-collapse">
+          <thead>
+            <tr className="border-b border-sky-100 bg-sky-50/60">
+              {columns.map((col) => (
+                <th
+                  key={col.key}
+                  className={`px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-sky-900/70 whitespace-nowrap ${
+                    col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : 'text-left'
+                  }`}
+                >
+                  {col.label}
+                </th>
+              ))}
             </tr>
-          ) : (
-            rows.map((row, idx) => (
-              <tr
-                key={row[keyField] ?? idx}
-                onClick={() => onRowClick?.(row)}
-                className={`transition-colors ${
-                  onRowClick ? 'hover:bg-sky-50/50 cursor-pointer' : 'hover:bg-sky-50/35'
-                }`}
-              >
-                {columns.map((col) => (
-                  <td
-                    key={col.key}
-                    className={`px-4 py-3 text-slate-700 align-middle ${
-                      col.align === 'right' ? 'text-right tabular-nums' : col.align === 'center' ? 'text-center' : 'text-left'
-                    } ${col.nowrap ? 'whitespace-nowrap' : ''}`}
-                  >
-                    {col.render ? col.render(row) : row[col.key]}
-                  </td>
-                ))}
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={columns.length}
+                  className="px-4 py-10 text-center text-sm text-slate-400"
+                >
+                  {emptyText}
+                </td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+            ) : (
+              rows.map((row, idx) => (
+                <tr
+                  key={row[keyField] ?? idx}
+                  onClick={(e) => handleRowClick(e, row)}
+                  className={`transition-colors ${
+                    clickable ? 'hover:bg-sky-50/60 cursor-pointer' : 'hover:bg-sky-50/35'
+                  }`}
+                  title={clickable ? 'Click to view details' : undefined}
+                >
+                  {columns.map((col) => (
+                    <td
+                      key={col.key}
+                      className={`px-4 py-3 text-slate-700 align-middle ${
+                        col.align === 'right' ? 'text-right tabular-nums' : col.align === 'center' ? 'text-center' : 'text-left'
+                      } ${col.nowrap ? 'whitespace-nowrap' : ''}`}
+                    >
+                      {col.render ? col.render(row) : row[col.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {!onRowClick && autoDetail && (
+        <RecordDetailModal
+          record={detailRecord}
+          onClose={() => setDetailRecord(null)}
+        />
+      )}
+    </>
   );
 }

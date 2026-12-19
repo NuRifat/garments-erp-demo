@@ -1,11 +1,11 @@
 export const INITIAL_COMPANY = {
-  name: 'LoomCraft Apparel Ltd.',
-  shortName: 'LoomCraft',
+  name: 'MRM Fashion Wear',
+  shortName: 'MRM Fashion Wear',
   factoryUnit: 'Gazipur Unit-1 (Knit & Woven)',
   address: 'Plot 14, BSCIC Industrial Area, Konabari, Gazipur-1700, Bangladesh',
   phone: '+880 2-9294810',
-  email: 'info@loomcraftapparel.com',
-  website: 'www.loomcraftapparel.com',
+  email: 'info@mrmfashionwear.com',
+  website: 'www.mrmfashionwear.com',
   bin: '002481920-0102',
   epbReg: 'EPB/BGMEA-4821',
   currency: 'BDT',
@@ -578,4 +578,107 @@ export const LINE_PRODUCTION_DATA = [
   { name: 'Shirts', output: 5400 },
   { name: 'Hoodies', output: 4100 },
   { name: 'Kids Set', output: 7300 },
+];
+
+export const INITIAL_PRODUCTION_BATCHES = [
+  {
+    id: 'PRD-2601',
+    orderRef: 'SO-2610',
+    buyer: 'H&M Sourcing (Sweden)',
+    style: "Men's Basic Crewneck T-Shirt",
+    line: 'Sewing Line A',
+    targetQty: 30000,
+    completedQty: 18500,
+    stage: 'Sewing',
+    startDate: '2026-12-10',
+    dueDate: '2027-01-12',
+    supervisor: 'Kamrul Hasan',
+    efficiencyPct: 78,
+    status: 'Sewing',
+  },
+  {
+    id: 'PRD-2602',
+    orderRef: 'SO-2611',
+    buyer: 'Zara / Inditex Group',
+    style: 'Slim Fit Indigo Denim Jeans',
+    line: 'Sewing Line B',
+    targetQty: 16000,
+    completedQty: 4200,
+    stage: 'Cutting',
+    startDate: '2026-12-15',
+    dueDate: '2027-01-20',
+    supervisor: 'Rafiqul Islam',
+    efficiencyPct: 72,
+    status: 'Cutting',
+  },
+  {
+    id: 'PRD-2603',
+    orderRef: 'SO-2612',
+    buyer: 'Marks & Spencer PLC',
+    style: 'Oxford Long-Sleeve Woven Shirt',
+    line: 'Sewing Line C',
+    targetQty: 12000,
+    completedQty: 12000,
+    stage: 'Packing',
+    startDate: '2026-11-28',
+    dueDate: '2026-12-25',
+    supervisor: 'Jashim Uddin',
+    efficiencyPct: 86,
+    status: 'Packing',
+  },
+  {
+    id: 'PRD-2604',
+    orderRef: 'SO-2613',
+    buyer: 'Target Sourcing Services',
+    style: 'Fleece Pullover Hoodie (300 GSM)',
+    line: 'Sewing Line A',
+    targetQty: 10000,
+    completedQty: 7900,
+    stage: 'QC',
+    startDate: '2026-12-03',
+    dueDate: '2026-12-23',
+    supervisor: 'Sadia Afrin',
+    efficiencyPct: 81,
+    status: 'QC',
+  },
+  {
+    id: 'PRD-2605',
+    orderRef: 'SO-2614',
+    buyer: 'Aarong Lifestyle (Local)',
+    style: 'Kids Cotton Jogger Set',
+    line: 'Sewing Line D',
+    targetQty: 3500,
+    completedQty: 3500,
+    stage: 'Completed',
+    startDate: '2026-11-20',
+    dueDate: '2026-12-18',
+    supervisor: 'Jashim Uddin',
+    efficiencyPct: 89,
+    status: 'Completed',
+  },
+];
+
+export const INITIAL_CUTTING_LOGS = [
+  { id: 'CUT-401', date: '2026-12-19', batchId: 'PRD-2601', style: "Men's Crewneck T-Shirt", fabricIssued: '2,450 KG', markerRatio: '1:2:2:1 (S–XL)', layCount: 64, cutQty: 4200, wastagePct: 2.8, master: 'Rafiqul Islam', status: 'Completed' },
+  { id: 'CUT-402', date: '2026-12-19', batchId: 'PRD-2602', style: 'Slim Fit Indigo Jeans', fabricIssued: '1,900 YDS', markerRatio: '1:2:2:2:1 (28–36)', layCount: 48, cutQty: 1850, wastagePct: 3.4, master: 'Rafiqul Islam', status: 'Cutting' },
+  { id: 'CUT-403', date: '2026-12-17', batchId: 'PRD-2604', style: 'Fleece Pullover Hoodie', fabricIssued: '1,620 KG', markerRatio: '1:2:2:1 (S–XL)', layCount: 40, cutQty: 2600, wastagePct: 3.1, master: 'Rafiqul Islam', status: 'Completed' },
+];
+
+export const INITIAL_SEWING_LINES = [
+  { id: 'SLN-A', line: 'Sewing Line A', style: "Men's Basic Crewneck T-Shirt", operators: 38, hourlyTarget: 180, dailyTarget: 1440, dailyOutput: 1310, efficiencyPct: 78, supervisor: 'Kamrul Hasan', status: 'Running' },
+  { id: 'SLN-B', line: 'Sewing Line B', style: 'Slim Fit Indigo Denim Jeans', operators: 42, hourlyTarget: 110, dailyTarget: 880, dailyOutput: 760, efficiencyPct: 72, supervisor: 'Rina Akter', status: 'Running' },
+  { id: 'SLN-C', line: 'Sewing Line C', style: 'Oxford Long-Sleeve Woven Shirt', operators: 34, hourlyTarget: 120, dailyTarget: 960, dailyOutput: 910, efficiencyPct: 86, supervisor: 'Momena Begum', status: 'Running' },
+  { id: 'SLN-D', line: 'Sewing Line D', style: 'Kids Cotton Jogger Set', operators: 28, hourlyTarget: 140, dailyTarget: 1120, dailyOutput: 1095, efficiencyPct: 89, supervisor: 'Jashim Uddin', status: 'Completed' },
+];
+
+export const INITIAL_QC_LOGS = [
+  { id: 'QC-801', date: '2026-12-19', batchId: 'PRD-2604', stage: 'Final AQL 2.5', inspected: 315, passed: 304, rework: 8, rejected: 3, defectRatePct: 3.5, inspector: 'Sadia Afrin', status: 'Passed' },
+  { id: 'QC-802', date: '2026-12-19', batchId: 'PRD-2601', stage: 'Inline Sewing QC', inspected: 500, passed: 482, rework: 14, rejected: 4, defectRatePct: 3.6, inspector: 'Sadia Afrin', status: 'Passed' },
+  { id: 'QC-803', date: '2026-12-18', batchId: 'PRD-2602', stage: 'Mid-Line Check', inspected: 200, passed: 179, rework: 16, rejected: 5, defectRatePct: 10.5, inspector: 'Sadia Afrin', status: 'Rework' },
+];
+
+export const INITIAL_FINISHING_LOGS = [
+  { id: 'FIN-301', date: '2026-12-19', batchId: 'PRD-2603', style: 'Oxford Long-Sleeve Shirt', ironed: 12000, polybagged: 11600, cartonsPacked: 232, targetCartons: 240, supervisor: 'Jashim Uddin', status: 'Packing' },
+  { id: 'FIN-302', date: '2026-12-18', batchId: 'PRD-2605', style: 'Kids Cotton Jogger Set', ironed: 3500, polybagged: 3500, cartonsPacked: 88, targetCartons: 88, supervisor: 'Jashim Uddin', status: 'Packed' },
+  { id: 'FIN-303', date: '2026-12-18', batchId: 'PRD-2604', style: 'Fleece Pullover Hoodie', ironed: 6400, polybagged: 5900, cartonsPacked: 118, targetCartons: 200, supervisor: 'Jashim Uddin', status: 'Finishing' },
 ];

@@ -14,6 +14,7 @@ const MODULES = [
   { key: 'dashboard', label: 'Dashboard' },
   { key: 'hr', label: 'HR & Employees' },
   { key: 'merchandise', label: 'Merchandise' },
+  { key: 'production', label: 'Production' },
   { key: 'purchases', label: 'Purchases' },
   { key: 'lc', label: 'Letters of Credit' },
   { key: 'inventory', label: 'Inventory' },
