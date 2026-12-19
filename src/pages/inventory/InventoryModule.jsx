@@ -142,10 +142,10 @@ export default function InventoryModule({ activeSub }) {
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Total SKUs" value={products.length} sub="Raw + Finished goods" />
-        <KpiCard label="Raw Material Value" value={fmtBDT(rawValue)} sub="Fabric, yarn & trims" />
-        <KpiCard label="Finished Goods Value" value={fmtBDT(fgValue)} sub="Ready for dispatch" />
-        <KpiCard label="Low Stock Alerts" value={lowCount} sub="At or below reorder" />
+        <KpiCard label="Total SKUs" value={products.length} sub="Raw + Finished goods" tone="sky" />
+        <KpiCard label="Raw Material Value" value={fmtBDT(rawValue)} sub="Fabric, yarn & trims" tone="blue" />
+        <KpiCard label="Finished Goods Value" value={fmtBDT(fgValue)} sub="Ready for dispatch" tone="green" />
+        <KpiCard label="Low Stock Alerts" value={lowCount} sub="At or below reorder" tone="teal" />
       </div>
 
       {(activeSub === 'products' || activeSub === 'stock' || activeSub === 'opening-stock') && (
@@ -220,7 +220,7 @@ export default function InventoryModule({ activeSub }) {
                   <span className="font-semibold text-slate-900">{w.utilization}% used</span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="h-full bg-slate-800 rounded-full" style={{ width: `${w.utilization}%` }} />
+                  <div className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full" style={{ width: `${w.utilization}%` }} />
                 </div>
               </div>
             </Card>

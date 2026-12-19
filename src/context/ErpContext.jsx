@@ -15,6 +15,12 @@ import {
   INITIAL_PURCHASE_RETURNS,
   INITIAL_SUPPLIER_PAYMENTS,
   INITIAL_LCS,
+  INITIAL_LC_EXPENSES,
+  INITIAL_STYLES,
+  INITIAL_COSTINGS,
+  INITIAL_SAMPLES,
+  INITIAL_TNA,
+  INITIAL_BOOKINGS,
   INITIAL_CATEGORIES,
   INITIAL_WAREHOUSES,
   INITIAL_PRODUCTS,
@@ -47,6 +53,12 @@ export function ErpProvider({ children }) {
   const [holidays, setHolidays] = useState(INITIAL_HOLIDAYS);
   const [roles, setRoles] = useState(INITIAL_ROLES);
 
+  const [styles, setStyles] = useState(INITIAL_STYLES);
+  const [costings, setCostings] = useState(INITIAL_COSTINGS);
+  const [samples, setSamples] = useState(INITIAL_SAMPLES);
+  const [tnaItems, setTnaItems] = useState(INITIAL_TNA);
+  const [bookings, setBookings] = useState(INITIAL_BOOKINGS);
+
   const [suppliers, setSuppliers] = useState(INITIAL_SUPPLIERS);
   const [purchaseReqs, setPurchaseReqs] = useState(INITIAL_PURCHASE_REQS);
   const [purchaseOrders, setPurchaseOrders] = useState(INITIAL_PURCHASE_ORDERS);
@@ -56,6 +68,7 @@ export function ErpProvider({ children }) {
   const [supplierPayments, setSupplierPayments] = useState(INITIAL_SUPPLIER_PAYMENTS);
 
   const [lcs, setLcs] = useState(INITIAL_LCS);
+  const [lcExpenses, setLcExpenses] = useState(INITIAL_LC_EXPENSES);
 
   const [categories, setCategories] = useState(INITIAL_CATEGORIES);
   const [warehouses, setWarehouses] = useState(INITIAL_WAREHOUSES);
@@ -115,6 +128,16 @@ export function ErpProvider({ children }) {
     setHolidays,
     roles,
     setRoles,
+    styles,
+    setStyles,
+    costings,
+    setCostings,
+    samples,
+    setSamples,
+    tnaItems,
+    setTnaItems,
+    bookings,
+    setBookings,
     suppliers,
     setSuppliers,
     purchaseReqs,
@@ -131,6 +154,8 @@ export function ErpProvider({ children }) {
     setSupplierPayments,
     lcs,
     setLcs,
+    lcExpenses,
+    setLcExpenses,
     categories,
     setCategories,
     warehouses,

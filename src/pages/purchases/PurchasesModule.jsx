@@ -198,10 +198,10 @@ export default function PurchasesModule({ activeSub }) {
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Active Suppliers" value={suppliers.length} sub="Local & overseas mills" />
-        <KpiCard label="Open POs" value={openPos} sub="Awaiting delivery" />
-        <KpiCard label="PO Value (Active)" value={fmtBDT(totalPoVal)} sub="Raw materials" />
-        <KpiCard label="Supplier Payable" value={fmtBDT(totalPayable)} sub="Outstanding balance" />
+        <KpiCard label="Active Suppliers" value={suppliers.length} sub="Local & overseas mills" tone="sky" />
+        <KpiCard label="Open POs" value={openPos} sub="Awaiting delivery" tone="blue" />
+        <KpiCard label="PO Value (Active)" value={fmtBDT(totalPoVal)} sub="Raw materials" tone="teal" />
+        <KpiCard label="Supplier Payable" value={fmtBDT(totalPayable)} sub="Outstanding balance" tone="green" />
       </div>
 
       {activeSub === 'suppliers' && (

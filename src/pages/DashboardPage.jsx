@@ -59,7 +59,7 @@ export default function DashboardPage({ onNavigate }) {
     .reduce((sum, p) => sum + p.stock * p.unitPrice, 0);
 
   const lowStockItems = products.filter((p) => p.stock <= p.reorder);
-  const activeLcs = lcs.filter((l) => l.status !== 'Settled');
+  const activeLcs = lcs.filter((l) => l.status !== 'CLOSED');
   const lcTotalUsd = activeLcs.reduce((sum, l) => sum + l.amountUsd, 0);
   const activeTrips = trips.filter((t) => t.status === 'In Transit').length;
   const presentCount = attendance.filter((a) => a.status === 'Present' || a.status === 'Late').length;
@@ -81,7 +81,7 @@ export default function DashboardPage({ onNavigate }) {
           </p>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="inline-flex bg-white border border-slate-200 rounded-lg p-0.5">
+          <div className="inline-flex bg-white border border-sky-200 rounded-lg p-0.5">
             {[
               { id: 'today', label: 'Today' },
               { id: 'month', label: 'This Month' },
@@ -92,8 +92,8 @@ export default function DashboardPage({ onNavigate }) {
                 onClick={() => setPeriod(p.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition cursor-pointer ${
                   period === p.id
-                    ? 'bg-slate-900 text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-sky-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-sky-700'
                 }`}
               >
                 {p.label}
@@ -118,6 +118,7 @@ export default function DashboardPage({ onNavigate }) {
           trend={period === 'today' ? '+6.2%' : '+11.4%'}
           sub={`Gross margin ${grossMargin}`}
           icon={TrendingUp}
+          tone="sky"
         />
         <KpiCard
           label={period === 'today' ? "Today's Purchases" : 'Raw Material Spend'}
@@ -126,18 +127,21 @@ export default function DashboardPage({ onNavigate }) {
           trendUp={false}
           sub="Fabric, yarn, trims & packing"
           icon={ShoppingCart}
+          tone="blue"
         />
         <KpiCard
           label="Cash & Bank Balance"
           value={fmtBDT(cashAndBank)}
           sub="4 active accounts"
           icon={Wallet}
+          tone="green"
         />
         <KpiCard
           label="Total Inventory Value"
           value={fmtBDT(rawMaterialValue + finishedGoodsValue)}
           sub={`${lowStockItems.length} items below reorder`}
           icon={Boxes}
+          tone="teal"
         />
       </div>
 
@@ -155,11 +159,11 @@ export default function DashboardPage({ onNavigate }) {
             </div>
             <div className="flex items-center gap-4 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-slate-900" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-sky-500" />
                 Sales
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-slate-400" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
                 Purchase
               </span>
             </div>
@@ -169,18 +173,22 @@ export default function DashboardPage({ onNavigate }) {
               <AreaChart data={REVENUE_CHART_DATA} margin={{ top: 5, right: 8, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0f172a" stopOpacity={0.14} />
-                    <stop offset="95%" stopColor="#0f172a" stopOpacity={0.01} />
+                    <stop offset="5%" stopColor="#0284c7" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#0284c7" stopOpacity={0.02} />
+                  </linearGradient>
+                  <linearGradient id="purGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.14} />
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.01} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e0f2fe" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   contentStyle={{
                     borderRadius: '10px',
-                    border: '1px solid #e2e8f0',
-                    boxShadow: '0 4px 12px rgba(15,23,42,0.06)',
+                    border: '1px solid #bae6fd',
+                    boxShadow: '0 4px 12px rgba(2,132,199,0.08)',
                     fontSize: '12px',
                   }}
                   formatter={(value) => [`৳${value} Cr`, '']}
@@ -189,18 +197,17 @@ export default function DashboardPage({ onNavigate }) {
                   type="monotone"
                   dataKey="sales"
                   name="Sales"
-                  stroke="#0f172a"
-                  strokeWidth={2}
+                  stroke="#0284c7"
+                  strokeWidth={2.2}
                   fill="url(#salesGrad)"
                 />
                 <Area
                   type="monotone"
                   dataKey="purchase"
                   name="Purchase"
-                  stroke="#64748b"
-                  strokeWidth={1.75}
-                  strokeDasharray="4 4"
-                  fill="transparent"
+                  stroke="#10b981"
+                  strokeWidth={2}
+                  fill="url(#purGrad)"
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -230,7 +237,7 @@ export default function DashboardPage({ onNavigate }) {
                   }}
                   formatter={(val) => [`${fmtNum(val)} pcs`, 'Stock']}
                 />
-                <Bar dataKey="output" fill="#334155" radius={[5, 5, 0, 0]} maxBarSize={32} />
+                <Bar dataKey="output" fill="#0ea5e9" radius={[5, 5, 0, 0]} maxBarSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>

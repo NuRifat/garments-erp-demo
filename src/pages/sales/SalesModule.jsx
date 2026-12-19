@@ -146,10 +146,10 @@ export default function SalesModule({ activeSub, onChangeSub }) {
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Active Buyers" value={customers.length} sub="Export & local" />
-        <KpiCard label="Order Book Qty" value={`${fmtNum(totalUnits)} pcs`} sub={`${salesOrders.length} active POs`} />
-        <KpiCard label="Order Book Value" value={fmtBDT(totalOrderVal)} sub="FOB equivalent" />
-        <KpiCard label="Total Receivables" value={fmtBDT(totalReceivable)} sub="Pending LC / TT" />
+        <KpiCard label="Active Buyers" value={customers.length} sub="Export & local" tone="sky" />
+        <KpiCard label="Order Book Qty" value={`${fmtNum(totalUnits)} pcs`} sub={`${salesOrders.length} active POs`} tone="blue" />
+        <KpiCard label="Order Book Value" value={fmtBDT(totalOrderVal)} sub="FOB equivalent" tone="green" />
+        <KpiCard label="Total Receivables" value={fmtBDT(totalReceivable)} sub="Pending LC / TT" tone="teal" />
       </div>
 
       {activeSub === 'hub' && (

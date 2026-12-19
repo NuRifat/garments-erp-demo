@@ -2,6 +2,7 @@ import {
   LayoutDashboard,
   Users,
   ShieldCheck,
+  Scissors,
   ShoppingCart,
   Ship,
   Boxes,
@@ -11,7 +12,7 @@ import {
   Settings,
 } from 'lucide-react';
 
-// Matches the 10 sections from img1 (and reference code), strictly excluding Outlet.
+// Matches img1 + img3 (LC 5 subsections) + new Merchandise section. Outlet remains excluded.
 export const NAV_ITEMS = [
   {
     id: 'dashboard',
@@ -39,6 +40,18 @@ export const NAV_ITEMS = [
     icon: ShieldCheck,
   },
   {
+    id: 'merchandise',
+    label: 'Merchandise',
+    icon: Scissors,
+    children: [
+      { id: 'styles', label: 'Style & Tech Pack' },
+      { id: 'costing', label: 'FOB Costing Sheet' },
+      { id: 'samples', label: 'Sample Tracking' },
+      { id: 'tna', label: 'TNA Calendar' },
+      { id: 'booking', label: 'Fabric & Trim Booking' },
+    ],
+  },
+  {
     id: 'purchases',
     label: 'Purchases',
     icon: ShoppingCart,
@@ -57,7 +70,13 @@ export const NAV_ITEMS = [
     id: 'lc',
     label: 'Letters of Credit',
     icon: Ship,
-    children: [{ id: 'import-lcs', label: 'Import / B2B LCs' }],
+    children: [
+      { id: 'import-lcs', label: 'Import LCs' },
+      { id: 'expenses', label: 'LC Expenses & Bank' },
+      { id: 'report', label: 'LC Report' },
+      { id: 'profit-loss', label: 'Profit & Loss' },
+      { id: 'final-account', label: 'Final Account' },
+    ],
   },
   {
     id: 'inventory',
@@ -130,6 +149,7 @@ export const NAV_ITEMS = [
 
 export const DEFAULT_SUB = {
   hr: 'employees',
+  merchandise: 'styles',
   purchases: 'orders',
   lc: 'import-lcs',
   inventory: 'stock',

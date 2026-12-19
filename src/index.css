@@ -8,7 +8,8 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
+    background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 220px, #f4faf7 100%);
+    min-height: 100vh;
     color: #0f172a;
   }
 
@@ -17,7 +18,6 @@
   }
 }
 
-/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -28,12 +28,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #bae6fd;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #7dd3fc;
 }
 
 @media print {

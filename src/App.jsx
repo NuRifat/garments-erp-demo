@@ -5,6 +5,7 @@ import { DEFAULT_SUB } from './data/navConfig';
 import DashboardPage from './pages/DashboardPage';
 import HrModule from './pages/hr/HrModule';
 import RolesPage from './pages/RolesPage';
+import MerchandiseModule from './pages/merchandise/MerchandiseModule';
 import PurchasesModule from './pages/purchases/PurchasesModule';
 import LcPage from './pages/LcPage';
 import InventoryModule from './pages/inventory/InventoryModule';
@@ -37,10 +38,12 @@ function ErpRouter() {
         return <HrModule activeSub={route.sub || 'employees'} onChangeSub={changeSub} />;
       case 'roles':
         return <RolesPage />;
+      case 'merchandise':
+        return <MerchandiseModule activeSub={route.sub || 'styles'} />;
       case 'purchases':
         return <PurchasesModule activeSub={route.sub || 'orders'} />;
       case 'lc':
-        return <LcPage />;
+        return <LcPage activeSub={route.sub || 'import-lcs'} />;
       case 'inventory':
         return <InventoryModule activeSub={route.sub || 'stock'} />;
       case 'accounting':

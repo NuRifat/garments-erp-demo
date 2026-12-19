@@ -18,7 +18,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
   const { toast, company, activityLog } = useErp();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [expanded, setExpanded] = useState({ [activeModule]: true });
+  const [expanded, setExpanded] = useState({ [activeModule]: true, lc: true });
   const [notifOpen, setNotifOpen] = useState(false);
 
   useEffect(() => {
@@ -52,10 +52,10 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
   const renderSidebarContent = (isMobile = false) => {
     const isCollapsed = isMobile ? false : collapsed;
     return (
-      <div className="flex flex-col h-full bg-white border-r border-slate-200/90">
+      <div className="flex flex-col h-full bg-gradient-to-b from-sky-100 via-[#e6f4fe] to-sky-100/90 border-r border-sky-200/80">
         {/* Brand */}
         <div
-          className={`flex items-center h-16 px-4 border-b border-slate-100 shrink-0 ${
+          className={`flex items-center h-16 px-4 border-b border-sky-200/70 shrink-0 ${
             isCollapsed ? 'justify-center' : 'justify-between'
           }`}
         >
@@ -67,7 +67,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
             }}
             className="flex items-center gap-2.5 text-left cursor-pointer min-w-0"
           >
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-semibold text-xs tracking-tight shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm shrink-0">
               LC
             </div>
             {!isCollapsed && (
@@ -75,7 +75,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                 <div className="text-sm font-semibold text-slate-900 tracking-tight truncate">
                   {company.shortName}
                 </div>
-                <div className="text-[10px] font-medium text-slate-400 tracking-widest uppercase">
+                <div className="text-[10px] font-semibold text-sky-600 tracking-widest uppercase">
                   Garments ERP
                 </div>
               </div>
@@ -86,7 +86,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-500 hover:bg-sky-50 hover:text-sky-700 cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -107,14 +107,14 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                   type="button"
                   onClick={() => handleSelectModule(item)}
                   title={isCollapsed ? item.label : undefined}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] transition-all cursor-pointer ${
                     isCollapsed ? 'justify-center' : 'justify-between'
                   } ${
                     isActive
                       ? hasChildren
-                        ? 'bg-slate-100 text-slate-900 font-semibold'
-                        : 'bg-slate-900 text-white font-medium shadow-xs'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium'
+                        ? 'bg-white/85 text-sky-900 font-semibold border border-sky-200 shadow-xs'
+                        : 'bg-gradient-to-r from-sky-600 to-teal-500 text-white font-medium shadow-sm'
+                      : 'text-sky-950/80 hover:bg-white/60 hover:text-sky-900 font-medium border border-transparent'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -122,7 +122,11 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                       size={17}
                       strokeWidth={isActive ? 2 : 1.75}
                       className={
-                        isActive && !hasChildren ? 'text-white shrink-0' : 'text-slate-500 shrink-0'
+                        isActive && !hasChildren
+                          ? 'text-white shrink-0'
+                          : isActive
+                          ? 'text-sky-600 shrink-0'
+                          : 'text-slate-400 shrink-0'
                       }
                     />
                     {!isCollapsed && (
@@ -130,20 +134,20 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                     )}
                   </div>
                   {!isCollapsed && hasChildren && (
-                    <span className="text-slate-400 shrink-0">
+                    <span className={isActive ? 'text-sky-500 shrink-0' : 'text-slate-400 shrink-0'}>
                       {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                     </span>
                   )}
                 </button>
 
                 {!isCollapsed && hasChildren && isOpen && (
-                  <div className="mt-1 ml-[19px] pl-3 border-l border-slate-200 space-y-0.5 pb-1">
+                  <div className="mt-1 ml-[19px] pl-3 border-l border-sky-200/80 space-y-0.5 pb-1">
                     {item.children.map((sub, idx) => {
                       if (sub.heading) {
                         return (
                           <div
                             key={`heading-${idx}`}
-                            className="px-2 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400"
+                            className="px-2 pt-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-sky-600/70"
                           >
                             {sub.heading}
                           </div>
@@ -155,10 +159,10 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                           key={sub.id}
                           type="button"
                           onClick={() => handleSelectSub(item.id, sub.id)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-[12.5px] transition-colors cursor-pointer truncate ${
+                          className={`w-full text-left px-2.5 py-1.5 rounded-md text-[12.5px] transition-all cursor-pointer truncate ${
                             subActive
-                              ? 'bg-slate-900 text-white font-medium'
-                              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                              ? 'bg-sky-600 text-white font-medium shadow-xs'
+                              : 'text-sky-950/75 hover:bg-white/65 hover:text-sky-900'
                           }`}
                         >
                           {sub.label}
@@ -173,14 +177,14 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
         </nav>
 
         {/* Bottom collapse / unit info */}
-        <div className="border-t border-slate-100 p-3 shrink-0">
+        <div className="border-t border-sky-200/70 p-3 shrink-0">
           {!isCollapsed && (
-            <div className="mb-2 px-2.5 py-2 rounded-lg bg-slate-50 border border-slate-200/70">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <Building2 size={13} className="text-slate-400" />
+            <div className="mb-2 px-2.5 py-2 rounded-lg bg-white/75 border border-sky-200/70">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-900">
+                <Building2 size={13} className="text-sky-600" />
                 <span className="truncate">{company.factoryUnit}</span>
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">
+              <div className="text-[10px] text-emerald-700 mt-0.5 font-medium">
                 Interactive Demo Mode
               </div>
             </div>
@@ -189,7 +193,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
             <button
               type="button"
               onClick={() => setCollapsed((c) => !c)}
-              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer ${
+              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-sky-800 hover:bg-sky-50 transition cursor-pointer ${
                 isCollapsed ? 'justify-center' : ''
               }`}
               title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -204,7 +208,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex text-slate-900">
       {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:block sticky top-0 h-screen shrink-0 transition-[width] duration-200 no-print ${
@@ -218,7 +222,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex no-print">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-sky-950/30 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
           />
           <div className="relative w-72 max-w-[85vw] h-full shadow-xl">
@@ -230,23 +234,23 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
+        <header className="sticky top-0 z-30 h-16 bg-white/85 backdrop-blur-md border-b border-sky-100 px-4 sm:px-6 flex items-center justify-between gap-4 no-print">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-sky-50 hover:text-sky-700 cursor-pointer"
               aria-label="Open menu"
             >
               <Menu size={20} />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="font-medium text-slate-500 truncate hidden sm:inline">
+              <span className="font-medium text-sky-700/80 truncate hidden sm:inline">
                 {moduleLabel}
               </span>
               {subLabel && (
                 <>
-                  <span className="text-slate-300 hidden sm:inline">/</span>
+                  <span className="text-sky-200 hidden sm:inline">/</span>
                   <span className="font-semibold text-slate-900 truncate">{subLabel}</span>
                 </>
               )}
@@ -259,7 +263,7 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-medium border border-slate-200/70">
+            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold border border-emerald-200/80">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               FY 2026–27
             </span>
@@ -269,11 +273,11 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
               <button
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
-                className="relative p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                className="relative p-2 rounded-lg text-slate-500 hover:text-sky-700 hover:bg-sky-50 transition cursor-pointer"
                 aria-label="Recent activity"
               >
                 <Bell size={18} strokeWidth={1.75} />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white" />
               </button>
               {notifOpen && (
                 <>
@@ -281,8 +285,8 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                     className="fixed inset-0 z-10"
                     onClick={() => setNotifOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-lg z-20 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                  <div className="absolute right-0 mt-2 w-80 bg-white border border-sky-100 rounded-xl shadow-lg z-20 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-sky-50 bg-sky-50/50 flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-900">Recent Activity</span>
                       <button
                         type="button"
@@ -290,17 +294,17 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
                           setNotifOpen(false);
                           onNavigate('settings', 'activity-log');
                         }}
-                        className="text-[11px] font-medium text-blue-700 hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-sky-700 hover:underline cursor-pointer"
                       >
                         View all
                       </button>
                     </div>
                     <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
                       {activityLog.slice(0, 5).map((log) => (
-                        <div key={log.id} className="px-4 py-2.5">
+                        <div key={log.id} className="px-4 py-2.5 hover:bg-sky-50/30">
                           <div className="text-xs font-medium text-slate-800">{log.action}</div>
                           <div className="text-[11px] text-slate-500 mt-0.5 flex items-center justify-between">
-                            <span>{log.module}</span>
+                            <span className="text-sky-700 font-medium">{log.module}</span>
                             <span>{log.time}</span>
                           </div>
                         </div>
@@ -312,8 +316,8 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
             </div>
 
             {/* Profile */}
-            <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
-              <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-semibold">
+            <div className="flex items-center gap-2.5 pl-2 border-l border-sky-100">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-sky-100 to-emerald-100 text-sky-800 border border-sky-200 flex items-center justify-center text-xs font-semibold">
                 MR
               </div>
               <div className="hidden sm:block leading-tight">
@@ -332,11 +336,11 @@ export default function AppShell({ activeModule, activeSub, onNavigate, children
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-lg border border-slate-800 no-print">
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-900 text-white text-xs font-medium shadow-lg border border-sky-700 no-print">
           {toast.type === 'info' ? (
-            <Info size={15} className="text-blue-300" />
+            <Info size={15} className="text-sky-300" />
           ) : (
-            <CheckCircle2 size={15} className="text-emerald-400" />
+            <CheckCircle2 size={15} className="text-emerald-300" />
           )}
           <span>{toast.message}</span>
         </div>

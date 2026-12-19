@@ -207,10 +207,10 @@ export default function HrModule({ activeSub, onChangeSub }) {
 
       {/* Quick KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Total Employees" value={employees.length} sub="Active workforce" />
-        <KpiCard label="Present Today" value={presentCount + lateCount} sub={`${lateCount} late · ${absentCount} absent`} />
-        <KpiCard label="Pending Leaves" value={pendingLeaves} sub="Awaiting approval" />
-        <KpiCard label="Monthly Payroll" value={fmtBDT(totalPayroll)} sub="Basic + gross estimate" />
+        <KpiCard label="Total Employees" value={employees.length} sub="Active workforce" tone="sky" />
+        <KpiCard label="Present Today" value={presentCount + lateCount} sub={`${lateCount} late · ${absentCount} absent`} tone="green" />
+        <KpiCard label="Pending Leaves" value={pendingLeaves} sub="Awaiting approval" tone="blue" />
+        <KpiCard label="Monthly Payroll" value={fmtBDT(totalPayroll)} sub="Basic + gross estimate" tone="teal" />
       </div>
 
       {/* Sub-views */}
@@ -294,7 +294,7 @@ export default function HrModule({ activeSub, onChangeSub }) {
                         onClick={() => toggleAttendance(r.id, st)}
                         className={`px-2 py-0.5 text-[11px] rounded border cursor-pointer transition ${
                           r.status === st
-                            ? 'bg-slate-900 text-white border-slate-900'
+                            ? 'bg-sky-600 text-white border-sky-600'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                         }`}
                       >

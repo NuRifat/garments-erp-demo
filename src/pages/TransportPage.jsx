@@ -99,10 +99,10 @@ export default function TransportPage() {
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Total Fleet" value={vehicles.length} sub={`${vehicles.filter((v) => v.status === 'Available').length} available`} icon={Truck} />
-        <KpiCard label="Active Drivers" value={drivers.filter((d) => d.status === 'Active').length} sub="Licensed drivers" icon={Users} />
-        <KpiCard label="Trips (This Month)" value={trips.length} sub={`${trips.filter((t) => t.status === 'In Transit').length} in transit`} icon={Route} />
-        <KpiCard label="Fleet Spend" value={fmtBDT(totalTripCost + totalRepairCost)} sub="Fuel, tolls & repairs" icon={Wrench} />
+        <KpiCard label="Total Fleet" value={vehicles.length} sub={`${vehicles.filter((v) => v.status === 'Available').length} available`} icon={Truck} tone="sky" />
+        <KpiCard label="Active Drivers" value={drivers.filter((d) => d.status === 'Active').length} sub="Licensed drivers" icon={Users} tone="blue" />
+        <KpiCard label="Trips (This Month)" value={trips.length} sub={`${trips.filter((t) => t.status === 'In Transit').length} in transit`} icon={Route} tone="teal" />
+        <KpiCard label="Fleet Spend" value={fmtBDT(totalTripCost + totalRepairCost)} sub="Fuel, tolls & repairs" icon={Wrench} tone="green" />
       </div>
 
       <Tabs

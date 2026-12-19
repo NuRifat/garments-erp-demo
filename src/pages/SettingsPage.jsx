@@ -77,7 +77,7 @@ export default function SettingsPage({ activeSub }) {
           <h3 className="text-sm font-semibold text-slate-900 mb-3">Branding Preview</h3>
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center font-semibold text-sm">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 text-white flex items-center justify-center font-semibold text-sm shadow-sm">
                 LC
               </div>
               <div>

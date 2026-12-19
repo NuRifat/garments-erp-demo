@@ -13,6 +13,7 @@ import {
 const MODULES = [
   { key: 'dashboard', label: 'Dashboard' },
   { key: 'hr', label: 'HR & Employees' },
+  { key: 'merchandise', label: 'Merchandise' },
   { key: 'purchases', label: 'Purchases' },
   { key: 'lc', label: 'Letters of Credit' },
   { key: 'inventory', label: 'Inventory' },
@@ -100,8 +101,8 @@ export default function RolesPage() {
                 onClick={() => setSelectedId(role.id)}
                 className={`w-full text-left p-3 rounded-xl border transition cursor-pointer ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50'
+                    ? 'bg-gradient-to-r from-sky-600 to-teal-500 text-white border-sky-600 shadow-sm'
+                    : 'bg-white text-slate-800 border-sky-100 hover:bg-sky-50/60'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -157,8 +158,8 @@ export default function RolesPage() {
                             onClick={() => togglePermission(m.key, act)}
                             className={`w-6 h-6 rounded-md border inline-flex items-center justify-center transition cursor-pointer ${
                               granted
-                                ? 'bg-slate-900 border-slate-900 text-white'
-                                : 'bg-white border-slate-300 text-transparent hover:border-slate-500'
+                                ? 'bg-sky-600 border-sky-600 text-white'
+                                : 'bg-white border-slate-300 text-transparent hover:border-sky-400'
                             }`}
                             aria-label={`Toggle ${m.label} ${act}`}
                           >

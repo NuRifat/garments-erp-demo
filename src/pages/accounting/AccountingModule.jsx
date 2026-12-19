@@ -87,10 +87,10 @@ export default function AccountingModule({ activeSub }) {
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Cash & Bank" value={fmtBDT(totalCash)} sub="4 accounts" />
-        <KpiCard label="Total Revenue" value={fmtBDT(totalIncome)} sub="Export + Local" />
-        <KpiCard label="Total Expenses" value={fmtBDT(totalExpense)} sub="COGS + Labor + OpEx" />
-        <KpiCard label="Net Profit (YTD)" value={fmtBDT(netProfit)} sub={`${((netProfit / totalIncome) * 100).toFixed(1)}% margin`} />
+        <KpiCard label="Cash & Bank" value={fmtBDT(totalCash)} sub="4 accounts" tone="sky" />
+        <KpiCard label="Total Revenue" value={fmtBDT(totalIncome)} sub="Export + Local" tone="blue" />
+        <KpiCard label="Total Expenses" value={fmtBDT(totalExpense)} sub="COGS + Labor + OpEx" tone="teal" />
+        <KpiCard label="Net Profit (YTD)" value={fmtBDT(netProfit)} sub={`${((netProfit / totalIncome) * 100).toFixed(1)}% margin`} tone="green" />
       </div>
 
       {(activeSub === 'overview' || activeSub === 'vouchers') && (
@@ -221,7 +221,7 @@ export default function AccountingModule({ activeSub }) {
                 <span>Total Expenses</span>
                 <span className="tabular-nums">{fmtBDT(totalExpense)}</span>
               </div>
-              <div className="flex justify-between p-3 rounded-lg bg-slate-900 text-white font-semibold mt-3">
+              <div className="flex justify-between p-3 rounded-lg bg-gradient-to-r from-sky-600 to-emerald-600 text-white font-semibold mt-3">
                 <span>Net Profit</span>
                 <span className="tabular-nums">{fmtBDT(netProfit)}</span>
               </div>
